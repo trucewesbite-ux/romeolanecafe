@@ -16,7 +16,7 @@
 <script src="js/scene.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
-<body>
+<body data-page="about">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
@@ -44,13 +44,32 @@
     </nav>
   </div>
 </header>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wall" aria-hidden="true"></div>
 <canvas id="scene" aria-hidden="true" data-x=".8" data-mx=".7" data-table=".6" data-base=".72" data-scale=".86" data-mtable=".64" data-mbase=".8"></canvas>
 <div class="candle-cursor" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
+<div class="couple" aria-hidden="true"><div class="couple__flip">
+<svg viewBox="0 0 88 118" fill="none">
+  <ellipse cx="44" cy="112" rx="30" ry="3.5" fill="#000" opacity=".28"/>
+  <g class="leg" data-leg="0"><rect x="19" y="68" width="7" height="38" rx="3.5" fill="#2A0A08"/><ellipse cx="22.5" cy="107" rx="6" ry="3" fill="#D9C1BF"/></g>
+  <g class="leg" data-leg="1"><rect x="28" y="68" width="7" height="38" rx="3.5" fill="#2A0A08"/><ellipse cx="31.5" cy="107" rx="6" ry="3" fill="#D9C1BF"/></g>
+  <g class="leg" data-leg="1"><rect x="55" y="82" width="5" height="25" rx="2.5" fill="#D9C1BF"/><ellipse cx="57.5" cy="108" rx="5" ry="2.6" fill="#8C5D5D"/></g>
+  <g class="leg" data-leg="0"><rect x="63" y="82" width="5" height="25" rx="2.5" fill="#D9C1BF"/><ellipse cx="65.5" cy="108" rx="5" ry="2.6" fill="#8C5D5D"/></g>
+  <g class="body" data-body>
+    <path d="M16 30q10-5 20 0l-1 40H17Z" fill="#BF8F8F"/><path d="M26 30v40" stroke="#591F12" stroke-opacity=".5"/>
+    <path d="M52 31q10-4 20 0l7 54H45Z" fill="#E3A9A0"/><path d="M52 31q10 5 20 0" stroke="#8C5D5D" stroke-width="1.4"/>
+    <path d="M36 33 44 62M52 34 44 62" stroke="#D9C1BF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M18 34 15 62M71 34l4 24" stroke="#D9C1BF" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="44" cy="63" r="4.2" fill="#F0D4CF"/>
+    <circle cx="75.5" cy="60" r="3.4" fill="#C65b54"/><circle cx="75.5" cy="60" r="1.4" fill="#7f2a29"/>
+    <circle cx="26" cy="17" r="9" fill="#D9C1BF"/><path d="M17 16c0-9 6-11 10-10 5 0 9 4 8 11-3-5-9-6-18-1Z" fill="#2A0A08"/>
+    <circle cx="62" cy="19" r="8.5" fill="#D9C1BF"/><path d="M53 20c-3-11 6-16 13-12 5 3 6 9 5 17 2 6 1 10-2 12 2-6 0-9-3-11-5 0-10-1-13-6Z" fill="#40110D"/>
+  </g>
+</svg></div></div>
 <main id="main">
 
-<section class="page-head" aria-labelledby="page-title">
+<section class="page-head" data-lane="Hello" aria-labelledby="page-title">
   <div class="wrap"><div class="page-head__body">
     <h1 id="page-title" class="display h1 h1--page">
       <span class="line"><span style="--i:0">The house on</span></span>
@@ -63,12 +82,12 @@
   </div></div>
 </section>
 
-<section class="section light scallop on-light" aria-labelledby="story-title">
+<section class="section" data-lane="Our Story" aria-labelledby="story-title">
   <div class="wrap split">
     <div>
       <h2 id="story-title" class="display h2">A space that shifts with the rhythm of the day.</h2>
     </div>
-    <div class="prose">
+    <div class="prose glass panel">
       <p>Located on Boring Road in Sri Krishnapuri, Romeo Lane Patna brings an upscale, multi-sensory dining and lounge experience to the city. The space shifts effortlessly with the rhythm of the day, from sun-lit, unhurried lunches and refined family dinners to a vibrant, luxe nightlife destination after dark.</p>
       <p>Blending artistic, European-inspired interiors with warm ambient lighting, Romeo Lane is built for people who appreciate memorable food, curated music, and standout hospitality.</p>
       <p>Whether you are planning a quiet date night, a celebration with friends, or a weekend night out, every detail is designed to turn an ordinary evening into an occasion.</p>
@@ -76,11 +95,11 @@
   </div>
 </section>
 
-<section class="section deep" aria-labelledby="floors-title">
+<section class="section section--tint" data-lane="Two Floors" aria-labelledby="floors-title">
   <div class="wrap">
     <h2 id="floors-title" class="display h2">Two floors, one long evening.</h2>
     <div class="floors">
-      <article class="floor floor--day on-light">
+      <article class="floor glass glass--rose">
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <circle cx="290" cy="120" r="150" fill="#BF8F8F" opacity=".35"/><circle cx="290" cy="120" r="92" fill="#BF8F8F" opacity=".6"/><circle cx="290" cy="120" r="54" fill="#8C5D5D"/>
   <g stroke="#591F12" stroke-opacity=".35" fill="none"><path d="M0 250h400"/><path d="M30 250 60 300M130 250l-10 50M230 250l10 50M330 250l30 50"/></g>
@@ -89,7 +108,7 @@
         <h3 class="display h3">First floor, the dining room</h3>
         <p>Sun-lit, unhurried lunches and refined family dinners, with the full multi-cuisine menu and café-style coffees through the afternoon.</p>
       </article>
-      <article class="floor floor--night">
+      <article class="floor glass glass--wine">
         <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
   <circle cx="110" cy="110" r="46" fill="#D9C1BF"/><circle cx="128" cy="98" r="40" fill="#2A0A08"/>
   <circle cx="110" cy="110" r="120" fill="#BF8F8F" opacity=".08"/>
@@ -105,37 +124,37 @@
   </div>
 </section>
 
-<section class="section dark-2 scallop scallop--dark" aria-labelledby="care-title">
+<section class="section" data-lane="What We Care About" aria-labelledby="care-title">
   <div class="wrap">
     <h2 id="care-title" class="display h2">What we care about.</h2>
     <div class="principles">
-      <div class="principle"><h3 class="display h3">Memorable food</h3><p>Modern twists on Indian classics, tandoor favorites, wood-fired pizzas, Asian stir-fries and artisanal desserts, all on one table.</p></div>
-      <div class="principle"><h3 class="display h3">Handcrafted sips</h3><p>Freshly brewed specialty coffees by day. Botanical-inspired mocktails and zero-proof creations by night.</p></div>
-      <div class="principle"><h3 class="display h3">Standout hospitality</h3><p>A team that curates the menu, seating and music around your plans, from a quiet date night to a private gathering.</p></div>
+      <div class="principle glass glass--lift"><h3 class="display h3">Memorable food</h3><p>Modern twists on Indian classics, tandoor favorites, wood-fired pizzas, Asian stir-fries and artisanal desserts, all on one table.</p></div>
+      <div class="principle glass glass--lift"><h3 class="display h3">Handcrafted sips</h3><p>Freshly brewed specialty coffees by day. Botanical-inspired mocktails and zero-proof creations by night.</p></div>
+      <div class="principle glass glass--lift"><h3 class="display h3">Standout hospitality</h3><p>A team that curates the menu, seating and music around your plans, from a quiet date night to a private gathering.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section light on-light" aria-label="In a line">
+<section class="section" aria-label="In a line">
   <div class="wrap">
     <p class="quote">Every detail is designed to turn an ordinary evening into an occasion.</p>
   </div>
 </section>
 
-<section class="section band maroon scallop on-light" aria-labelledby="events-title">
-  <div class="band__ring" aria-hidden="true"></div>
-  <div class="wrap">
-    <div><h2 id="events-title" class="display h2">Host Your Next Celebration at Romeo Lane</h2></div>
+<section class="section band" data-lane="Reserve" aria-labelledby="events-title">
+  <div class="wrap"><div class="band__panel glass glass--rose">
+<div><h2 id="events-title" class="display h2">Host Your Next Celebration at Romeo Lane</h2></div>
     <div>
       <p>Planning a birthday dinner, corporate mixer, or private gathering? Let our team curate the menu, seating, and vibe for an unforgettable night.</p>
-      <a class="btn btn--dark btn--lg btn--magnetic" href="reserve.html"><span>Book Your Table Now</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--lg btn--magnetic" href="reserve.html"><span>Book Your Table Now</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
     </div>
-  </div>
+  </div></div>
 </section>
 
 </main>
-<footer class="footer">
+<footer class="footer" data-lane="Goodnight">
   <div class="wrap">
+    <div class="footer__card glass">
     <div class="footer__grid">
       <div class="footer__brand">
         <a class="brand" href="index.html" aria-label="Romeo Lane Patna, home"><svg aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span translate="no">Romeo Lane</span></a>
@@ -165,6 +184,7 @@
           <li><a href="reserve.html">Reserve a table</a></li>
         </ul>
       </div>
+    </div>
     </div>
     <div class="footer__word" aria-hidden="true" translate="no">Romeo Lane</div>
     <div class="footer__base">

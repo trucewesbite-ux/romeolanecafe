@@ -16,7 +16,7 @@
 <script src="js/scene.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
-<body>
+<body data-page="reserve">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
@@ -44,13 +44,32 @@
     </nav>
   </div>
 </header>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wall" aria-hidden="true"></div>
 <canvas id="scene" aria-hidden="true" data-x=".8" data-mx=".7" data-table=".6" data-base=".72" data-scale=".86" data-mtable=".64" data-mbase=".8"></canvas>
 <div class="candle-cursor" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
+<div class="couple" aria-hidden="true"><div class="couple__flip">
+<svg viewBox="0 0 88 118" fill="none">
+  <ellipse cx="44" cy="112" rx="30" ry="3.5" fill="#000" opacity=".28"/>
+  <g class="leg" data-leg="0"><rect x="19" y="68" width="7" height="38" rx="3.5" fill="#2A0A08"/><ellipse cx="22.5" cy="107" rx="6" ry="3" fill="#D9C1BF"/></g>
+  <g class="leg" data-leg="1"><rect x="28" y="68" width="7" height="38" rx="3.5" fill="#2A0A08"/><ellipse cx="31.5" cy="107" rx="6" ry="3" fill="#D9C1BF"/></g>
+  <g class="leg" data-leg="1"><rect x="55" y="82" width="5" height="25" rx="2.5" fill="#D9C1BF"/><ellipse cx="57.5" cy="108" rx="5" ry="2.6" fill="#8C5D5D"/></g>
+  <g class="leg" data-leg="0"><rect x="63" y="82" width="5" height="25" rx="2.5" fill="#D9C1BF"/><ellipse cx="65.5" cy="108" rx="5" ry="2.6" fill="#8C5D5D"/></g>
+  <g class="body" data-body>
+    <path d="M16 30q10-5 20 0l-1 40H17Z" fill="#BF8F8F"/><path d="M26 30v40" stroke="#591F12" stroke-opacity=".5"/>
+    <path d="M52 31q10-4 20 0l7 54H45Z" fill="#E3A9A0"/><path d="M52 31q10 5 20 0" stroke="#8C5D5D" stroke-width="1.4"/>
+    <path d="M36 33 44 62M52 34 44 62" stroke="#D9C1BF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M18 34 15 62M71 34l4 24" stroke="#D9C1BF" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="44" cy="63" r="4.2" fill="#F0D4CF"/>
+    <circle cx="75.5" cy="60" r="3.4" fill="#C65b54"/><circle cx="75.5" cy="60" r="1.4" fill="#7f2a29"/>
+    <circle cx="26" cy="17" r="9" fill="#D9C1BF"/><path d="M17 16c0-9 6-11 10-10 5 0 9 4 8 11-3-5-9-6-18-1Z" fill="#2A0A08"/>
+    <circle cx="62" cy="19" r="8.5" fill="#D9C1BF"/><path d="M53 20c-3-11 6-16 13-12 5 3 6 9 5 17 2 6 1 10-2 12 2-6 0-9-3-11-5 0-10-1-13-6Z" fill="#40110D"/>
+  </g>
+</svg></div></div>
 <main id="main">
 
-<section class="page-head" aria-labelledby="page-title">
+<section class="page-head" data-lane="Hello" aria-labelledby="page-title">
   <div class="wrap"><div class="page-head__body">
     <h1 id="page-title" class="display h1 h1--page">
       <span class="line"><span style="--i:0">Reserve</span></span>
@@ -60,9 +79,9 @@
   </div></div>
 </section>
 
-<section class="section deep" aria-labelledby="form-title" style="padding-top:clamp(3rem,6vw,5rem)">
+<section class="section" data-lane="Your Table" aria-labelledby="form-title" style="padding-top:clamp(3rem,6vw,5rem)">
   <div class="wrap reserve">
-    <div class="form-panel on-light" id="reserve-panel">
+    <div class="form-panel glass" id="reserve-panel">
       <div class="form-intro">
         <h2 id="form-title" class="display h2" style="font-size:clamp(2rem,3.6vw,3rem)">Your table</h2>
         <p class="hint">Fields marked with an asterisk are required.</p>
@@ -114,7 +133,7 @@
         </fieldset>
 
         <div class="form__foot">
-          <button class="btn btn--dark btn--lg btn--magnetic" type="submit"><span>Request This Table</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn--lg btn--magnetic" type="submit"><span>Request This Table</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button>
           <p>This is a concept site. Your request is not sent anywhere.</p>
         </div>
       </form>
@@ -130,12 +149,12 @@
           <div><dt>Seating</dt><dd id="done-seat"></dd></div>
         </dl>
         <p class="hint" style="font-size:1rem">Demo only: nothing was sent. To book a real table, call <a class="link" href="tel:+919199966935">+91 91999 66935</a>.</p>
-        <p style="margin-top:1.4rem"><button class="btn btn--dark btn--sm" type="button" id="reset-booking"><span>Plan Another Table</span></button></p>
+        <p style="margin-top:1.4rem"><button class="btn btn--sm" type="button" id="reset-booking"><span>Plan Another Table</span></button></p>
       </div>
     </div>
 
     <aside class="aside" aria-label="Your booking and visit details">
-      <div class="summary" aria-live="polite">
+      <div class="summary glass glass--rose" aria-live="polite">
         <h2 class="display">Your table</h2>
         <dl>
           <div><dt>Date</dt><dd id="sum-date" class="is-empty">Pick a date</dd></div>
@@ -153,8 +172,9 @@
 </section>
 
 </main>
-<footer class="footer">
+<footer class="footer" data-lane="Goodnight">
   <div class="wrap">
+    <div class="footer__card glass">
     <div class="footer__grid">
       <div class="footer__brand">
         <a class="brand" href="index.html" aria-label="Romeo Lane Patna, home"><svg aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span translate="no">Romeo Lane</span></a>
@@ -184,6 +204,7 @@
           <li><a href="reserve.html">Reserve a table</a></li>
         </ul>
       </div>
+    </div>
     </div>
     <div class="footer__word" aria-hidden="true" translate="no">Romeo Lane</div>
     <div class="footer__base">

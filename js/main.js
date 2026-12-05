@@ -125,6 +125,92 @@
     update();
   }
 
+  /* ---------- glass: pointer-following highlight ---------- */
+  if (fine && !reduce) {
+    document.addEventListener('pointermove', function (e) {
+      var g = e.target.closest && e.target.closest('.glass');
+      if (!g) return;
+      var r = g.getBoundingClientRect();
+      g.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+      g.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+    }, { passive: true });
+  }
+  $$('.glass').forEach(function (g, i) { g.style.setProperty('--sd', ((i * 1.7) % 9).toFixed(1) + 's'); });
+
+  /* ---------- the lane (left rail) and the couple (right edge) ---------- */
+  var couple = $('.couple');
+  var secs = $$('[data-lane]');
+  var lane = null, laneDot, laneName, laneRoad, ticks = [];
+  if (secs.length && !reduce) {
+    lane = document.createElement('div');
+    lane.className = 'lane'; lane.setAttribute('aria-hidden', 'true');
+    lane.innerHTML = '<div class="lane__road"></div><div class="lane__dot"></div><div class="lane__name"></div>';
+    document.body.appendChild(lane);
+    laneRoad = $('.lane__road', lane); laneDot = $('.lane__dot', lane); laneName = $('.lane__name', lane);
+    secs.forEach(function () { var t = document.createElement('i'); t.className = 'lane__tick'; lane.appendChild(t); ticks.push(t); });
+  }
+  var legs = couple ? $$('.leg', couple) : [], bodyEl = couple ? $('[data-body]', couple) : null;
+  var lastY = window.pageYOffset, dirBack = false, lastHeartY = 0, rafId = 0;
+  function dropHeart() {
+    var hh = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    hh.setAttribute('viewBox', '0 0 14 13'); hh.setAttribute('class', 'heart');
+    hh.style.setProperty('--hx', (Math.random() * 30 - 15).toFixed(0) + 'px');
+    hh.style.setProperty('--hr', (Math.random() * 30 - 15).toFixed(0) + 'deg');
+    hh.innerHTML = '<path d="M7 12S1 8 1 4.2A3 3 0 0 1 7 3a3 3 0 0 1 6 1.2C13 8 7 12 7 12Z" fill="currentColor"/>';
+    couple.appendChild(hh);
+    setTimeout(function () { if (hh.parentNode) hh.parentNode.removeChild(hh); }, 2700);
+  }
+  function frame() {
+    rafId = 0;
+    var y = window.pageYOffset, vh = window.innerHeight, docH = doc.scrollHeight;
+    var max = Math.max(1, docH - vh), prog = clamp(y / max, 0, 1);
+    if (couple) {
+      var wide = window.innerWidth > 991;
+      var h = couple.offsetHeight || 118, w = couple.offsetWidth || 88;
+      var tx = 0, ty = 0;
+      if (wide) { ty = lerp(vh * 0.14, vh - h - 18, prog); }
+      else { tx = lerp(4, window.innerWidth - w - 8, prog); }
+      couple.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
+      var d = y - lastY;
+      if (Math.abs(d) > 1) { var back = d < 0; if (back !== dirBack) { dirBack = back; couple.classList.toggle('is-back', back); } }
+      if (!reduce) {
+        var ph = y / 34;
+        legs.forEach(function (l) {
+          var k = l.getAttribute('data-leg') === '0' ? 1 : -1, sw = Math.sin(ph) * k;
+          var cx = l.querySelector('rect').getAttribute('x');
+          l.setAttribute('transform', 'translate(0 ' + (-Math.max(0, sw) * 5).toFixed(1) + ') rotate(' + (sw * 7).toFixed(1) + ' ' + (+cx + 3) + ' 70)');
+        });
+        if (bodyEl) bodyEl.setAttribute('transform', 'translate(0 ' + (Math.abs(Math.sin(ph)) * -1.6).toFixed(2) + ')');
+        if (Math.abs(y - lastHeartY) > 700) { lastHeartY = y; dropHeart(); }
+      }
+    }
+    if (lane) {
+      var lh = lane.clientHeight;
+      if (moment) {
+        var mr = moment.getBoundingClientRect();
+        lane.classList.toggle('lane--ink', mr.top < vh * 0.5 && mr.bottom > vh * 0.5 && parseFloat(moment.style.getPropertyValue('--p') || '0') < 0.5);
+      }
+      laneDot.style.transform = 'translate3d(0,' + (prog * lh).toFixed(1) + 'px,0)';
+      laneRoad.style.setProperty('--lane-y', (-y * 0.35).toFixed(1) + 'px');
+      var cur = '', mid = y + vh * 0.45;
+      secs.forEach(function (sc, i) {
+        var top = sc.getBoundingClientRect().top + y;
+        ticks[i].style.top = (clamp(top / max, 0, 1) * lh).toFixed(1) + 'px';
+        var lit = mid >= top; ticks[i].classList.toggle('is-lit', lit);
+        if (lit) cur = sc.getAttribute('data-lane');
+      });
+      if (laneName.textContent !== cur) laneName.textContent = cur;
+      laneName.style.top = Math.min(prog * lh + 16, lh - 140).toFixed(1) + 'px';
+    }
+    lastY = y;
+  }
+  function req() { if (!rafId) rafId = requestAnimationFrame(frame); }
+  if (couple || lane) {
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    frame();
+  }
+
   /* ---------- copy to clipboard ---------- */
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {

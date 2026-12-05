@@ -16,7 +16,7 @@
 <script src="js/scene.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
-<body>
+<body data-page="contact">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
@@ -44,14 +44,33 @@
     </nav>
   </div>
 </header>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wall" aria-hidden="true"></div>
 <canvas id="scene" aria-hidden="true" data-x=".8" data-mx=".7" data-table=".6" data-base=".72" data-scale=".86" data-mtable=".64" data-mbase=".8"></canvas>
 <div class="candle-cursor" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
+<div class="couple" aria-hidden="true"><div class="couple__flip">
+<svg viewBox="0 0 88 118" fill="none">
+  <ellipse cx="44" cy="112" rx="30" ry="3.5" fill="#000" opacity=".28"/>
+  <g class="leg" data-leg="0"><rect x="19" y="68" width="7" height="38" rx="3.5" fill="#2A0A08"/><ellipse cx="22.5" cy="107" rx="6" ry="3" fill="#D9C1BF"/></g>
+  <g class="leg" data-leg="1"><rect x="28" y="68" width="7" height="38" rx="3.5" fill="#2A0A08"/><ellipse cx="31.5" cy="107" rx="6" ry="3" fill="#D9C1BF"/></g>
+  <g class="leg" data-leg="1"><rect x="55" y="82" width="5" height="25" rx="2.5" fill="#D9C1BF"/><ellipse cx="57.5" cy="108" rx="5" ry="2.6" fill="#8C5D5D"/></g>
+  <g class="leg" data-leg="0"><rect x="63" y="82" width="5" height="25" rx="2.5" fill="#D9C1BF"/><ellipse cx="65.5" cy="108" rx="5" ry="2.6" fill="#8C5D5D"/></g>
+  <g class="body" data-body>
+    <path d="M16 30q10-5 20 0l-1 40H17Z" fill="#BF8F8F"/><path d="M26 30v40" stroke="#591F12" stroke-opacity=".5"/>
+    <path d="M52 31q10-4 20 0l7 54H45Z" fill="#E3A9A0"/><path d="M52 31q10 5 20 0" stroke="#8C5D5D" stroke-width="1.4"/>
+    <path d="M36 33 44 62M52 34 44 62" stroke="#D9C1BF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M18 34 15 62M71 34l4 24" stroke="#D9C1BF" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="44" cy="63" r="4.2" fill="#F0D4CF"/>
+    <circle cx="75.5" cy="60" r="3.4" fill="#C65b54"/><circle cx="75.5" cy="60" r="1.4" fill="#7f2a29"/>
+    <circle cx="26" cy="17" r="9" fill="#D9C1BF"/><path d="M17 16c0-9 6-11 10-10 5 0 9 4 8 11-3-5-9-6-18-1Z" fill="#2A0A08"/>
+    <circle cx="62" cy="19" r="8.5" fill="#D9C1BF"/><path d="M53 20c-3-11 6-16 13-12 5 3 6 9 5 17 2 6 1 10-2 12 2-6 0-9-3-11-5 0-10-1-13-6Z" fill="#40110D"/>
+  </g>
+</svg></div></div>
 <div id="live" class="vh" aria-live="polite"></div>
 <main id="main">
 
-<section class="page-head" aria-labelledby="page-title">
+<section class="page-head" data-lane="Hello" aria-labelledby="page-title">
   <div class="wrap"><div class="page-head__body">
     <h1 id="page-title" class="display h1 h1--page">
       <span class="line"><span style="--i:0">Find us on</span></span>
@@ -64,12 +83,12 @@
   </div></div>
 </section>
 
-<section class="section deep" aria-labelledby="visit-title">
+<section class="section section--tint" data-lane="Find Us" aria-labelledby="visit-title">
   <div class="wrap contact">
-    <div class="info">
+    <div class="info glass">
       <h2 id="visit-title" class="display h2">Visit &amp; reach us.</h2>
       <div class="info__row"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><div><h3>Address</h3><address>1st &amp; 2nd Floor, B-9, SK Puri,<br>Boring Road, Sri Krishnapuri,<br>Patna, Bihar 800001</address></div></div>
-      <div class="info__row"><svg aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><div><h3>Hours</h3><p>Monday – Sunday<br>12:30&nbsp;PM – 11:45&nbsp;PM</p><span class="status"><span class="dot" data-open-dot aria-hidden="true"></span><span data-open-status>Open daily from 12:30 PM</span></span></div></div>
+      <div class="info__row"><svg aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><div><h3>Hours</h3><p>Monday – Sunday<br>12:30&nbsp;PM – 11:45&nbsp;PM</p><span class="status glass glass--pill"><span class="dot" data-open-dot aria-hidden="true"></span><span data-open-status>Open daily from 12:30 PM</span></span></div></div>
       <div class="info__row"><svg aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><div><h3>Phone</h3><ul>
         <li><a class="link" href="tel:+919199966935">+91 91999 66935</a><button class="copy" type="button" data-copy="+91 91999 66935" aria-label="Copy +91 91999 66935">Copy</button></li>
         <li><a class="link" href="tel:+919199966936">+91 91999 66936</a><button class="copy" type="button" data-copy="+91 91999 66936" aria-label="Copy +91 91999 66936">Copy</button></li></ul></div></div>
@@ -94,14 +113,14 @@
   </div>
 </section>
 
-<section class="section light on-light" aria-labelledby="msg-title">
+<section class="section" data-lane="Write to Us" aria-labelledby="msg-title">
   <div class="wrap split split--flip">
     <div>
       <h2 id="msg-title" class="display h2">Send us a message.</h2>
       <p class="lede" style="margin-top:1.4rem">Questions about the menu, a private event or a group booking? Write to us and the team replies the same day. To book a table, use the reservation form.</p>
-      <a class="btn btn--dark" style="margin-top:2rem" href="reserve.html"><span>Reserve a Table</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <a class="btn" style="margin-top:2rem" href="reserve.html"><span>Reserve a Table</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="form-panel form-panel--dark" id="contact-panel">
+    <div class="form-panel glass" id="contact-panel">
       <form class="form form-intro" id="contact-form" novalidate style="margin-top:0">
         <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" placeholder="Your full name…"><span class="err" role="alert"></span></div>
         <div class="row2">
@@ -114,15 +133,16 @@
       <div class="done" role="status">
         <svg class="tick" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--maroon)"><circle cx="24" cy="24" r="20"/><path d="m15 25 6 6 12-14"/></svg>
         <h2 id="contact-done-title" class="display h3" tabindex="-1" style="margin-top:1rem">Message ready to send.</h2>
-        <p style="margin-top:.8rem;color:var(--blush-70)">This is a concept site, so nothing was sent. To reach the team, call <a class="link" href="tel:+919199966935">+91 91999 66935</a> or email <a class="link" href="mailto:romeolane.patna@gmail.com">romeolane.patna@gmail.com</a>.</p>
+        <p style="margin-top:.8rem;color:var(--text-soft)">This is a concept site, so nothing was sent. To reach the team, call <a class="link" href="tel:+919199966935">+91 91999 66935</a> or email <a class="link" href="mailto:romeolane.patna@gmail.com">romeolane.patna@gmail.com</a>.</p>
       </div>
     </div>
   </div>
 </section>
 
 </main>
-<footer class="footer">
+<footer class="footer" data-lane="Goodnight">
   <div class="wrap">
+    <div class="footer__card glass">
     <div class="footer__grid">
       <div class="footer__brand">
         <a class="brand" href="index.html" aria-label="Romeo Lane Patna, home"><svg aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span translate="no">Romeo Lane</span></a>
@@ -152,6 +172,7 @@
           <li><a href="reserve.html">Reserve a table</a></li>
         </ul>
       </div>
+    </div>
     </div>
     <div class="footer__word" aria-hidden="true" translate="no">Romeo Lane</div>
     <div class="footer__base">

@@ -16,7 +16,7 @@
 <script src="js/scene.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
-<body>
+<body data-page="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
@@ -44,13 +44,32 @@
     </nav>
   </div>
 </header>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="wall" aria-hidden="true"></div>
 <canvas id="scene" aria-hidden="true" data-x=".75" data-mx=".64" data-table=".7" data-base=".84" data-mtable=".8" data-mbase=".955"></canvas>
 <div class="candle-cursor" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
+<div class="couple" aria-hidden="true"><div class="couple__flip">
+<svg viewBox="0 0 88 118" fill="none">
+  <ellipse cx="44" cy="112" rx="30" ry="3.5" fill="#000" opacity=".28"/>
+  <g class="leg" data-leg="0"><rect x="19" y="68" width="7" height="38" rx="3.5" fill="#2A0A08"/><ellipse cx="22.5" cy="107" rx="6" ry="3" fill="#D9C1BF"/></g>
+  <g class="leg" data-leg="1"><rect x="28" y="68" width="7" height="38" rx="3.5" fill="#2A0A08"/><ellipse cx="31.5" cy="107" rx="6" ry="3" fill="#D9C1BF"/></g>
+  <g class="leg" data-leg="1"><rect x="55" y="82" width="5" height="25" rx="2.5" fill="#D9C1BF"/><ellipse cx="57.5" cy="108" rx="5" ry="2.6" fill="#8C5D5D"/></g>
+  <g class="leg" data-leg="0"><rect x="63" y="82" width="5" height="25" rx="2.5" fill="#D9C1BF"/><ellipse cx="65.5" cy="108" rx="5" ry="2.6" fill="#8C5D5D"/></g>
+  <g class="body" data-body>
+    <path d="M16 30q10-5 20 0l-1 40H17Z" fill="#BF8F8F"/><path d="M26 30v40" stroke="#591F12" stroke-opacity=".5"/>
+    <path d="M52 31q10-4 20 0l7 54H45Z" fill="#E3A9A0"/><path d="M52 31q10 5 20 0" stroke="#8C5D5D" stroke-width="1.4"/>
+    <path d="M36 33 44 62M52 34 44 62" stroke="#D9C1BF" stroke-width="5" stroke-linecap="round"/>
+    <path d="M18 34 15 62M71 34l4 24" stroke="#D9C1BF" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="44" cy="63" r="4.2" fill="#F0D4CF"/>
+    <circle cx="75.5" cy="60" r="3.4" fill="#C65b54"/><circle cx="75.5" cy="60" r="1.4" fill="#7f2a29"/>
+    <circle cx="26" cy="17" r="9" fill="#D9C1BF"/><path d="M17 16c0-9 6-11 10-10 5 0 9 4 8 11-3-5-9-6-18-1Z" fill="#2A0A08"/>
+    <circle cx="62" cy="19" r="8.5" fill="#D9C1BF"/><path d="M53 20c-3-11 6-16 13-12 5 3 6 9 5 17 2 6 1 10-2 12 2-6 0-9-3-11-5 0-10-1-13-6Z" fill="#40110D"/>
+  </g>
+</svg></div></div>
 <main id="main">
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" data-lane="Arrival" aria-labelledby="hero-title">
   <div class="wrap">
     <div class="hero__body">
       <h1 id="hero-title" class="display h1">
@@ -61,55 +80,52 @@
       <p class="lede enter" style="--d:.8s">Elevated dining, handcrafted mocktails, and high-energy nightlife in the heart of Sri Krishnapuri.</p>
       <div class="hero__cta enter" style="--d:1s">
         <a class="btn btn--lg btn--magnetic" href="reserve.html"><span>Reserve a Table</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--lg btn--ghost" href="#menu"><span>Explore the Menu</span></a>
+        <a class="btn btn--lg btn--glass" href="#menu"><span>Explore the Menu</span></a>
       </div>
     </div>
   </div>
   <div class="hero__facts enter" style="--d:1.25s">
     <div class="wrap">
       <ul class="facts">
-        <li><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>Boring Road, Sri Krishnapuri</span></li>
-        <li><svg aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span>Daily, 12:30&nbsp;PM – 11:45&nbsp;PM</span></li>
-        <li><span class="dot" data-open-dot aria-hidden="true"></span><span data-open-status>Open daily from 12:30 PM</span></li>
+        <li class="glass glass--pill"><svg aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>Boring Road, Sri Krishnapuri</span></li>
+        <li class="glass glass--pill"><svg aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span>Daily, 12:30&nbsp;PM – 11:45&nbsp;PM</span></li>
+        <li class="glass glass--pill"><span class="dot" data-open-dot aria-hidden="true"></span><span data-open-status>Open daily from 12:30 PM</span></li>
       </ul>
     </div>
   </div>
 </section>
 
-<section class="section intro light scallop on-light" aria-labelledby="about-title">
+<section class="section intro" data-lane="The House" aria-labelledby="about-title">
   <div class="wrap split">
-    <div>
+    <div class="glass panel">
       <h2 id="about-title" class="display h2">An upscale dining and lounge on Boring Road.</h2>
+      <div class="orn" aria-hidden="true"><i></i></div>
       <div class="prose">
         <p>Located on Boring Road in Sri Krishnapuri, Romeo Lane Patna brings an upscale, multi-sensory dining and lounge experience to the city. Spread across two thoughtfully designed floors, the space shifts effortlessly with the rhythm of the day, from sun-lit, unhurried lunches and refined family dinners to a vibrant, luxe nightlife destination after dark.</p>
         <p>Blending artistic, European-inspired interiors with warm ambient lighting, Romeo Lane is built for people who appreciate memorable food, curated music, and standout hospitality. Whether you are planning a quiet date night, a celebration with friends, or a weekend night out, every detail is designed to turn an ordinary evening into an occasion.</p>
       </div>
-      <a class="btn btn--dark" href="about.html"><span>Read Our Story</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <a class="btn" href="about.html"><span>Read Our Story</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
     </div>
-    <div class="split__art"><div class="arch" role="img" aria-label="Illustration of a candle and a potted plant on a table"><svg viewBox="0 0 400 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <div class="split__art"><div class="arch" role="img" aria-label="Illustration of a candle and a pot of three roses on a table"><svg viewBox="0 0 400 540" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
   <defs>
-    <path id="leaf" d="M0 0C15-22 15-56 0-86C-15-56-15-22 0 0Z"/>
-    <linearGradient id="potg" x1="0" x2="1"><stop offset="0" stop-color="#BF8F8F"/><stop offset=".45" stop-color="#8C5D5D"/><stop offset="1" stop-color="#40110D"/></linearGradient>
+    <path id="leaf" d="M0 0C12-16 12-40 0-62C-12-40-12-16 0 0Z"/>
+    <linearGradient id="potg" x1="0" x2="1"><stop offset="0" stop-color="#F0E2DF"/><stop offset=".5" stop-color="#D9C1BF"/><stop offset="1" stop-color="#8C5D5D"/></linearGradient>
     <radialGradient id="halo" cx=".3" cy=".35" r=".7"><stop offset="0" stop-color="#E7B7A8" stop-opacity=".55"/><stop offset="1" stop-color="#E7B7A8" stop-opacity="0"/></radialGradient>
   </defs>
   <circle cx="108" cy="300" r="180" fill="url(#halo)"/>
   <rect x="0" y="430" width="400" height="110" fill="#2A0A08" opacity=".85"/>
   <path d="M0 430h400" stroke="#D9C1BF" stroke-opacity=".3"/>
-  <!-- plant -->
-  <g transform="translate(262 404)">
-    <g class="sway"><path d="M0 0C-8-60-30-120-62-170" stroke="#8C5D5D" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <use href="#leaf" transform="translate(-30 -110) rotate(-40) scale(0.8)" fill="#BF8F8F" opacity="0.9"/><use href="#leaf" transform="translate(-62 -170) rotate(-70) scale(0.95)" fill="#8C5D5D" opacity="1"/><use href="#leaf" transform="translate(-14 -60) rotate(52) scale(0.7)" fill="#D9C1BF" opacity="0.75"/></g>
-    <g class="sway sway--2"><path d="M0 0C4-70 10-140 6-220" stroke="#8C5D5D" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <use href="#leaf" transform="translate(4 -100) rotate(-52) scale(0.85)" fill="#8C5D5D" opacity="1"/><use href="#leaf" transform="translate(8 -150) rotate(50) scale(0.95)" fill="#BF8F8F" opacity="0.92"/><use href="#leaf" transform="translate(6 -220) rotate(6) scale(1.1)" fill="#D9C1BF" opacity="0.8"/><use href="#leaf" transform="translate(5 -190) rotate(-48) scale(0.85)" fill="#BF8F8F" opacity="0.85"/></g>
-    <g class="sway sway--3"><path d="M0 0C12-60 38-110 74-150" stroke="#8C5D5D" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <use href="#leaf" transform="translate(30 -80) rotate(48) scale(0.8)" fill="#D9C1BF" opacity="0.7"/><use href="#leaf" transform="translate(52 -118) rotate(-4) scale(0.85)" fill="#8C5D5D" opacity="1"/><use href="#leaf" transform="translate(74 -150) rotate(62) scale(1)" fill="#BF8F8F" opacity="0.9"/></g>
+  <g stroke="#7a4a44" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M262 404C250 350 214 320 206 272"/><path d="M262 404C264 340 262 290 262 232"/><path d="M262 404C276 350 312 330 320 282"/>
   </g>
-  <!-- pot -->
+  <g fill="#8C5D5D"><use href="#leaf" transform="translate(240 360) rotate(-58) scale(.8)"/><use href="#leaf" transform="translate(288 352) rotate(58) scale(.8)"/><use href="#leaf" transform="translate(262 312) rotate(-34) scale(.7)" fill="#BF8F8F"/></g>
+  <g class="sway" style="transform-origin:206px 289px"><circle cx="206" cy="262" r="27" fill="#7a2a2a"/><circle cx="206" cy="263" r="22.1" fill="#C98A86"/><path d="M187.1 259.3q16.2 24.3 37.8 0" stroke="#7a2a2a" stroke-width="1.6" fill="none" opacity=".7"/><circle cx="206" cy="262" r="14.0" fill="#E8B4AD" opacity=".9"/><path d="M196.6 264.7a10.3 10.3 0 1 1 18.9 0a5.4 5.4 0 1 0 -10.8 -2.7" stroke="#7a2a2a" stroke-width="1.8" fill="none"/></g>
+  <g class="sway sway--2" style="transform-origin:262px 256px"><circle cx="262" cy="224" r="32" fill="#8C5D5D"/><circle cx="262" cy="225" r="26.2" fill="#F0DAD5"/><path d="M239.6 220.8q19.2 28.8 44.8 0" stroke="#8C5D5D" stroke-width="1.6" fill="none" opacity=".7"/><circle cx="262" cy="224" r="16.6" fill="#fff4f1" opacity=".9"/><path d="M250.8 227.2a12.2 12.2 0 1 1 22.4 0a6.4 6.4 0 1 0 -12.8 -3.2" stroke="#8C5D5D" stroke-width="1.8" fill="none"/></g>
+  <g class="sway sway--3" style="transform-origin:320px 300px"><circle cx="320" cy="274" r="26" fill="#4d1613"/><circle cx="320" cy="275" r="21.3" fill="#A34540"/><path d="M301.8 271.4q15.6 23.4 36.4 0" stroke="#4d1613" stroke-width="1.6" fill="none" opacity=".7"/><circle cx="320" cy="274" r="13.5" fill="#D88B82" opacity=".9"/><path d="M310.9 276.6a9.9 9.9 0 1 1 18.2 0a5.2 5.2 0 1 0 -10.4 -2.6" stroke="#4d1613" stroke-width="1.8" fill="none"/></g>
   <path d="M206 404h112l-20 66h-72Z" fill="url(#potg)"/>
   <ellipse cx="262" cy="404" rx="56" ry="11" fill="#1b0605"/>
-  <ellipse cx="262" cy="404" rx="57" ry="11.5" fill="none" stroke="#BF8F8F" stroke-width="3" stroke-opacity=".7"/>
-  <path d="M212 424q50 12 100 0M216 440q46 11 92 0" stroke="#D9C1BF" stroke-opacity=".5" fill="none"/>
-  <!-- candle -->
+  <ellipse cx="262" cy="404" rx="57" ry="11.5" fill="none" stroke="#F0E2DF" stroke-width="3" stroke-opacity=".8"/>
+  <path d="M232 410l30 14 30-14-6 20h-48Z" fill="#591F12" opacity=".85"/>
   <rect x="82" y="378" width="26" height="62" fill="#D9C1BF"/>
   <ellipse cx="95" cy="440" rx="30" ry="6" fill="#8C5D5D"/>
   <path class="flame" d="M95 372c-8-10-6-20 0-30 6 10 8 20 0 30Z" fill="#F0B79F"/>
@@ -118,21 +134,21 @@
   </div>
 </section>
 
-<section class="section exp scallop scallop--dark" aria-labelledby="exp-title">
+<section class="section exp section--tint" data-lane="Experience" aria-labelledby="exp-title">
   <div class="wrap">
     <h2 id="exp-title" class="display h2">One address for lunch, drinks and the late night.</h2>
     <div class="exp__list">
-      <article class="exp__row">
+      <article class="exp__row glass glass--lift">
         <svg class="exp__icon" aria-hidden="true" focusable="false"><use href="#i-plate"/></svg>
         <h3 class="display h3">Curated Multi-Cuisine Dining</h3>
         <p>From modern twists on Indian classics and tandoor favorites to wood-fired pizzas, Asian stir-fries, and artisanal desserts, our menu brings global flavors together on one table.</p>
       </article>
-      <article class="exp__row">
+      <article class="exp__row glass glass--lift">
         <svg class="exp__icon" aria-hidden="true" focusable="false"><use href="#i-cup"/></svg>
         <h3 class="display h3">Artisanal Sips &amp; Café Culture</h3>
         <p>Unwind with freshly brewed specialty coffees by day or explore our signature menu of handcrafted, botanical-inspired mocktails and zero-proof creations by night.</p>
       </article>
-      <article class="exp__row">
+      <article class="exp__row glass glass--lift">
         <svg class="exp__icon" aria-hidden="true" focusable="false"><use href="#i-note"/></svg>
         <h3 class="display h3">Nights, Music &amp; Vibe</h3>
         <p>As the lights dim, Romeo Lane transforms. Settle in for live acoustic sessions, curated weekend DJ sets, and an energetic lounge atmosphere unmatched in Patna.</p>
@@ -141,7 +157,7 @@
   </div>
 </section>
 
-<section class="moment" data-moment data-stage="0" aria-labelledby="moment-title">
+<section class="moment" data-lane="Day to Night" data-moment data-stage="0" aria-labelledby="moment-title">
   <div class="moment__stage">
     <div class="moment__sky" aria-hidden="true">
       <div class="orb orb--sun"></div><div class="orb orb--moon"></div>
@@ -161,28 +177,28 @@
   </div>
 </section>
 
-<section id="menu" class="section dark-2 scallop scallop--dark" aria-labelledby="menu-title">
+<section id="menu" class="section" data-lane="The Menu" aria-labelledby="menu-title">
   <div class="wrap">
     <div class="menu__head">
       <h2 id="menu-title" class="display h2">From the kitchen &amp; the bar.</h2>
-      <a class="btn btn--ghost" href="reserve.html"><span>Reserve a Table</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--glass" href="reserve.html"><span>Reserve a Table</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="menu__grid">
-      <div class="menu__col">
+      <div class="menu__col glass glass--lift">
         <h3 class="display h3">Tandoor &amp; Indian</h3>
         <div class="dish"><strong>Malai Broccoli</strong><span>Charred in the tandoor, finished with cream and green cardamom.</span></div>
         <div class="dish"><strong>Achari Paneer Tikka</strong><span>Pickle-spiced paneer, mint chutney, pink onion.</span></div>
         <div class="dish"><strong>Galouti Kebab</strong><span>Melt-in-the-mouth minced lamb on a saffron ulte tawa paratha.</span></div>
         <div class="dish"><strong>Dal Makhani, Slow Overnight</strong><span>Black lentils, white butter, a warm kulcha on the side.</span></div>
       </div>
-      <div class="menu__col">
+      <div class="menu__col glass glass--lift">
         <h3 class="display h3">Wood-fired &amp; Asian</h3>
         <div class="dish"><strong>Burrata &amp; Roast Tomato Pizza</strong><span>Wood-fired, with basil oil and a slow tomato sauce.</span></div>
         <div class="dish"><strong>Truffle Mushroom Pizza</strong><span>Wild mushrooms, mozzarella, a drizzle of truffle.</span></div>
         <div class="dish"><strong>Thai Basil Stir-fry</strong><span>Wok-tossed vegetables or chicken, chilli, holy basil.</span></div>
         <div class="dish"><strong>Burnt Garlic Noodles</strong><span>Hakka noodles, crisp garlic, spring onion.</span></div>
       </div>
-      <div class="menu__col">
+      <div class="menu__col glass glass--lift">
         <h3 class="display h3">Sips &amp; Desserts</h3>
         <div class="dish"><strong>Smoked Plum Fizz</strong><span>Zero-proof. Plum, rosemary smoke, sparkling tonic.</span></div>
         <div class="dish"><strong>Rose &amp; Lychee Cooler</strong><span>Zero-proof. Rose petal, lychee, lime, soda.</span></div>
@@ -194,22 +210,22 @@
   </div>
 </section>
 
-<section class="section band maroon scallop on-light" aria-labelledby="events-title">
-  <div class="band__ring" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
+<section class="section band" data-lane="Reserve" aria-labelledby="events-title">
+  <div class="wrap"><div class="band__panel glass glass--rose">
+<div>
       <h2 id="events-title" class="display h2">Host Your Next Celebration at Romeo Lane</h2>
     </div>
     <div>
       <p>Planning a birthday dinner, corporate mixer, or private gathering? Let our team curate the menu, seating, and vibe for an unforgettable night.</p>
-      <a class="btn btn--dark btn--lg btn--magnetic" href="reserve.html"><span>Book Your Table Now</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--lg btn--magnetic" href="reserve.html"><span>Book Your Table Now</span><svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
     </div>
-  </div>
+  </div></div>
 </section>
 
 </main>
-<footer class="footer">
+<footer class="footer" data-lane="Goodnight">
   <div class="wrap">
+    <div class="footer__card glass">
     <div class="footer__grid">
       <div class="footer__brand">
         <a class="brand" href="index.html" aria-label="Romeo Lane Patna, home"><svg aria-hidden="true" focusable="false"><use href="#i-mark"/></svg><span translate="no">Romeo Lane</span></a>
@@ -239,6 +255,7 @@
           <li><a href="reserve.html">Reserve a table</a></li>
         </ul>
       </div>
+    </div>
     </div>
     <div class="footer__word" aria-hidden="true" translate="no">Romeo Lane</div>
     <div class="footer__base">
