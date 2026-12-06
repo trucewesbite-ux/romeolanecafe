@@ -85,11 +85,11 @@
         s.style.left = (Math.random() * 100).toFixed(1) + '%';
         s.style.top = (Math.random() * 70).toFixed(1) + '%';
         s.style.width = s.style.height = (1 + Math.random() * 2.4).toFixed(1) + 'px';
-        s._o = 0.3 + Math.random() * 0.7;
+        s.style.setProperty('--o', (0.3 + Math.random() * 0.7).toFixed(2));
         skyEl.appendChild(s); stars.push(s);
       }
     }
-    var ticking = false, lastStage = -1, lastClock = '';
+    var ticking = false, lastStage = -1, lastClock = '', lastSo = -1;
     var update = function () {
       ticking = false;
       var r = moment.getBoundingClientRect(), total = moment.offsetHeight - window.innerHeight;
@@ -110,7 +110,7 @@
       moon.style.transform = 'translate3d(' + (mx - md / 2).toFixed(1) + 'px,' + my.toFixed(1) + 'px,0)';
       moon.style.opacity = String(clamp((p - 0.5) / 0.18, 0, 1));
       var so = clamp((p - 0.5) / 0.3, 0, 1);
-      for (var k = 0; k < stars.length; k++) stars[k].style.opacity = (so * stars[k]._o).toFixed(2);
+      if (so !== lastSo) { lastSo = so; moment.style.setProperty('--so', so.toFixed(2)); }
       // clock: 12:30 PM → 11:45 PM
       var m = Math.round(lerp(750, 1425, p) / 5) * 5, hh = Math.floor(m / 60), mm = m % 60;
       var suffix = hh >= 12 ? 'PM' : 'AM', h12 = hh % 12 === 0 ? 12 : hh % 12;
@@ -160,6 +160,14 @@
     couple.appendChild(hh);
     setTimeout(function () { if (hh.parentNode) hh.parentNode.removeChild(hh); }, 2700);
   }
+  var tops = [];
+  function measure() {
+    var y0 = window.pageYOffset, mx = Math.max(1, doc.scrollHeight - window.innerHeight);
+    tops = secs.map(function (sc) { return sc.getBoundingClientRect().top + y0; });
+    if (lane) { var lh0 = lane.clientHeight; ticks.forEach(function (t, i) { t.style.top = (clamp(tops[i] / mx, 0, 1) * lh0).toFixed(1) + 'px'; }); }
+  }
+  window.addEventListener('load', function () { measure(); req(); });
+  window.addEventListener('resize', function () { measure(); });
   function frame() {
     rafId = 0;
     var y = window.pageYOffset, vh = window.innerHeight, docH = doc.scrollHeight;
@@ -194,13 +202,12 @@
       laneRoad.style.setProperty('--lane-y', (-y * 0.35).toFixed(1) + 'px');
       var cur = '', mid = y + vh * 0.45;
       secs.forEach(function (sc, i) {
-        var top = sc.getBoundingClientRect().top + y;
-        ticks[i].style.top = (clamp(top / max, 0, 1) * lh).toFixed(1) + 'px';
-        var lit = mid >= top; ticks[i].classList.toggle('is-lit', lit);
+        var top = tops[i];
+        var lit = mid >= top; if (ticks[i]._lit !== lit) { ticks[i]._lit = lit; ticks[i].classList.toggle('is-lit', lit); }
         if (lit) cur = sc.getAttribute('data-lane');
       });
       if (laneName.textContent !== cur) laneName.textContent = cur;
-      laneName.style.top = Math.min(prog * lh + 16, lh - 140).toFixed(1) + 'px';
+      laneName.style.transform = 'translate3d(0,' + Math.min(prog * lh + 16, lh - 140).toFixed(0) + 'px,0) rotate(180deg)';
     }
     lastY = y;
   }
@@ -208,7 +215,7 @@
   if (couple || lane) {
     window.addEventListener('scroll', req, { passive: true });
     window.addEventListener('resize', req);
-    frame();
+    measure(); frame();
   }
 
   /* ---------- copy to clipboard ---------- */

@@ -167,9 +167,9 @@ ARCH_ART = f'''<svg viewBox="0 0 400 540" preserveAspectRatio="xMidYMax slice" a
     <path d="M262 404C250 350 214 320 206 272"/><path d="M262 404C264 340 262 290 262 232"/><path d="M262 404C276 350 312 330 320 282"/>
   </g>
   <g fill="#8C5D5D"><use href="#leaf" transform="translate(240 360) rotate(-58) scale(.8)"/><use href="#leaf" transform="translate(288 352) rotate(58) scale(.8)"/><use href="#leaf" transform="translate(262 312) rotate(-34) scale(.7)" fill="#BF8F8F"/></g>
-  {rose(206, 262, 27, '#C98A86', '#7a2a2a', '#E8B4AD')}
-  {rose(262, 224, 32, '#F0DAD5', '#8C5D5D', '#fff4f1', 'sway sway--2')}
-  {rose(320, 274, 26, '#A34540', '#4d1613', '#D88B82', 'sway sway--3')}
+  {rose(206, 262, 27, '#BE1222', '#4a060c', '#F65C60')}
+  {rose(262, 224, 32, '#D81C2C', '#5a080e', '#FF7674', 'sway sway--2')}
+  {rose(320, 274, 26, '#A80C1E', '#3c040a', '#E84A52', 'sway sway--3')}
   <path d="M206 404h112l-20 66h-72Z" fill="url(#potg)"/>
   <ellipse cx="262" cy="404" rx="56" ry="11" fill="#1b0605"/>
   <ellipse cx="262" cy="404" rx="57" ry="11.5" fill="none" stroke="#F0E2DF" stroke-width="3" stroke-opacity=".8"/>

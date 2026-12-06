@@ -61,9 +61,9 @@
 
   /* three roses, one per stem: wine, blush-pink, ivory */
   var ROSES = [
-    { dark: [60, 16, 14], base: [134, 48, 46], light: [206, 124, 120] },    // wine
-    { dark: [96, 52, 54], base: [191, 143, 143], light: [236, 208, 204] },// soft maroon
-    { dark: [150, 108, 106], base: [217, 193, 191], light: [250, 238, 234] } // ivory blush
+    { dark: [74, 6, 12], base: [226, 16, 36], light: [255, 96, 88] },     // vivid red
+    { dark: [90, 8, 14], base: [240, 28, 46], light: [255, 124, 112] },   // bright red
+    { dark: [60, 4, 10], base: [200, 10, 30], light: [255, 78, 80] }      // deep crimson
   ];
 
   /* ---------- state ---------- */
@@ -87,7 +87,7 @@
     W = window.innerWidth;
     H = probe.offsetHeight || window.innerHeight;
     CH = Math.max(window.innerHeight, H);
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
     mobile = W < 760;
 
     canvas.width = Math.round(W * DPR);
@@ -120,9 +120,9 @@
     var r = rng(11);
     stems = []; leaves = []; roses = [];
     var defs = [
-      { a: -22, l: 205, b: -2.6, z: 0, ox: -0.3, R: 43, pal: 0 },
-      { a: 24,  l: 228, b: 2.8,  z: 0, ox: 0.3,  R: 45, pal: 2 },
-      { a: 1,   l: 285, b: 1.0,  z: 1, ox: 0,    R: 53, pal: 1 }
+      { a: -22, l: 215, b: -2.6, z: 0, ox: -0.3, R: 58, pal: 0 },
+      { a: 24,  l: 238, b: 2.8,  z: 0, ox: 0.3,  R: 60, pal: 2 },
+      { a: 1,   l: 300, b: 1.0,  z: 1, ox: 0,    R: 70, pal: 1 }
     ];
     var N = 8;
     defs.forEach(function (d, si) {
@@ -680,8 +680,8 @@
   function drawRose(L, fx, fy) {
     var R = L.R, pal = L.pal, shade = lightOf(L, fx, fy);
     var cx = L.x0 + Math.cos(L.ang) * R * 0.5, cy = L.y0 + Math.sin(L.ang) * R * 0.5;
-    var light = clamp(0.35 + shade * 0.85, 0, 1.1);
-    function col(k) { return rgba(mix(pal.dark, pal.light, clamp(k * light, 0, 1))); }
+    var light = clamp(0.62 + shade * 0.7, 0, 1.15);
+    function col(k) { var u = clamp(k * light, 0, 1); return rgba(u < 0.6 ? mix(pal.dark, pal.base, u / 0.6) : mix(pal.base, pal.light, (u - 0.6) / 0.4 * 0.55)); }
 
     ctx.save();
     ctx.translate(cx, cy); ctx.rotate(L.ang + Math.PI / 2);
